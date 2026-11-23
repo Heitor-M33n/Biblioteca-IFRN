@@ -56,7 +56,7 @@ Assim, o catálogo descreve as obras em `livro`, enquanto `exemplar` controla as
 
 ## Como usamos IA
 
-O **v0, da Vercel**, foi utilizado como apoio para gerar uma primeira versão do protótipo visual e do diagrama do banco de dados. Os materiais gerados foram avaliados e validados, mas permanecem sujeitos a revisão e alterações ao longo do projeto. O **Codex** foi utilizado como apoio na elaboração deste README.
+O **v0, da Vercel**, foi utilizado como apoio para gerar uma primeira versão do protótipo visual e do diagrama do banco de dados. Os materiais gerados foram avaliados e validados pelos integrantes do grupo, mas permanecem sujeitos a revisão e alterações ao longo do projeto. O **Codex** foi utilizado como apoio na elaboração deste README.
 
 ### O que foi aproveitado e o que pode mudar
 
@@ -64,7 +64,7 @@ Foram aproveitadas como ponto de partida as ideias de navegação, organização
 
 ### Participação humana no desenvolvimento
 
-A inteligência artificial é utilizada como recurso auxiliar e terá uso restrito a sugestões de estilização e CSS. Todo o código do sistema será desenvolvido pelos integrantes, incluindo, integralmente, as regras de negócio, a manipulação do banco de dados e os mecanismos de autenticação. Essas partes não serão geradas por IA.
+A inteligência artificial será utilizada apenas como recurso auxiliar, com uso limitado, no máximo, a sugestões de estilização e CSS. Todo o código do sistema será desenvolvido pelos integrantes, incluindo integralmente as regras de negócio, a manipulação do banco de dados e os mecanismos de autenticação. A IA não será utilizada para gerar essas partes do sistema.
 
 ### Prompt utilizado no v0
 
