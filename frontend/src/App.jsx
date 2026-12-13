@@ -1,8 +1,7 @@
-
-import AppRoutes from "./routes/AppRoutes";
+import Acervo from "./features/livros/pages/Acervo";
 
 function App() {
-  return <AppRoutes />;
+  return <Acervo />;
 }
 
 export default App;
