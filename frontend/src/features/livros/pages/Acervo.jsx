@@ -2,6 +2,7 @@
 import { useState } from "react";
 
 import livros from "../data/livros";
+import { Link } from "react-router-dom";
 
 import BarraPesquisa from "../components/BarraPesquisa";
 import FiltrosAcervo from "../components/FiltrosAcervo";
@@ -153,19 +154,21 @@ function Acervo() {
   {livrosOrdenados.length > 0 ? (
     visualizacao === "grade" ? (
 
-      // Visualização em grade
+     
       <div>
         {livrosOrdenados.map((livro) => (
-          <LivroCard
-            key={livro.id}
-            livro={livro}
-          />
+          <div key={livro.id}>
+             <LivroCard livro={livro} />
+
+             <Link to={`/livros/${livro.id}`}>
+             Ver detalhes
+            </Link>
+          </div>
         ))}
       </div>
 
     ) : (
 
-      // Visualização em lista
       <table>
         <thead>
           <tr>
@@ -174,6 +177,7 @@ function Acervo() {
             <th>Gênero</th>
             <th>Status</th>
             <th>Exemplares</th>
+            <th>Ações</th>
           </tr>
         </thead>
 
@@ -186,6 +190,11 @@ function Acervo() {
               <td>{livro.status}</td>
               <td>
                 {livro.exemplares}/{livro.totalExemplares}
+              </td>
+              <td>
+                <Link to={`/livros/${livro.id}`}>
+                  Ver detalhes
+                </Link>
               </td>
             </tr>
           ))}
