@@ -1,9 +1,11 @@
+
 import "./Cadastro.css";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { cadastrar } from "../services/authService";
 
 function Cadastro() {
+  const navigate = useNavigate();
 
   const [tipoUsuario, setTipoUsuario] = useState("estudante");
   const [nome, setNome] = useState("");
@@ -45,6 +47,7 @@ function Cadastro() {
 
       console.log("Resposta do cadastro:", resposta);
 
+      navigate("/login");
 
     } catch (error) {
       setErro(
@@ -63,8 +66,7 @@ function Cadastro() {
         <h1>Cadastro de usuário</h1>
 
         <p className="cadastro-intro">
-          Cadastre-se para reservar livros, renovar empréstimos
-          e acompanhar seu histórico na Biblioteca Paulo Freire.
+          Cadastre-se para acessar o acervo da Biblioteca Paulo Freire.
         </p>
 
         <form className="cadastro-form" onSubmit={handleSubmit}>
@@ -83,7 +85,6 @@ function Cadastro() {
                     setTipoUsuario(event.target.value)
                   }
                 />
-
                 Estudante
                 <small>Matrícula ativa no IFRN</small>
               </label>
@@ -98,7 +99,6 @@ function Cadastro() {
                     setTipoUsuario(event.target.value)
                   }
                 />
-
                 Servidor
                 <small>Professor ou técnico</small>
               </label>
@@ -136,9 +136,7 @@ function Cadastro() {
             </div>
 
             <div className="cadastro-campo">
-              <label htmlFor="telefone">
-                Telefone / WhatsApp
-              </label>
+              <label htmlFor="telefone">Telefone / WhatsApp</label>
 
               <input
                 id="telefone"
@@ -205,10 +203,16 @@ function Cadastro() {
             </div>
           </section>
 
-          {erro && <p className="cadastro-erro" role="alert">{erro}</p>}
+          {erro && (
+            <p className="cadastro-erro" role="alert">
+              {erro}
+            </p>
+          )}
 
           <div className="cadastro-rodape">
-            <Link to="/login">Já possui cadastro? <span>Entrar</span></Link>
+            <Link to="/login">
+              Já possui cadastro? <span>Entrar</span>
+            </Link>
 
             <button type="submit" disabled={carregando}>
               {carregando ? "Salvando..." : "Salvar cadastro"}

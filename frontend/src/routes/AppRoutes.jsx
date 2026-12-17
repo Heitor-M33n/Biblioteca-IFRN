@@ -1,5 +1,7 @@
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
+import Home from "../features/home/pages/Home";
 import Acervo from "../features/livros/pages/Acervo";
 import DetalhesLivro from "../features/livros/pages/DetalhesLivro";
 import Sobre from "../features/biblioteca/pages/Sobre";
@@ -8,33 +10,29 @@ import Login from "../features/auth/pages/Login";
 import Cadastro from "../features/auth/pages/Cadastro";
 import ProtectedRoute from "../features/auth/components/ProtectedRoute";
 
-function Home() {
-  return <h1>SIABI — Biblioteca IFRN</h1>;
-}
-
 function AppRoutes() {
   return (
     <BrowserRouter>
       <Header />
 
       <Routes>
-        {/* Rotas públicas */}
         <Route path="/" element={<Home />} />
-
-        <Route path="/acervo" element={<Acervo />} />
-
-        <Route path="/livros/:id" element={<DetalhesLivro />} />
-
+        <Route path="/login" element={<Login />} />
+        <Route path="/cadastro" element={<Cadastro />} />
         <Route path="/sobre" element={<Sobre />} />
 
-        <Route path="/login" element={<Login />} />
+        {/* Rotas públicas temporariamente */}
+        <Route path="/acervo" element={<Acervo />} />
+        <Route path="/livros/:id" element={<DetalhesLivro />} />
 
-        <Route path="/cadastro" element={<Cadastro />} />
+        {/* 
+          Futuramente, para proteger novamente:
 
-        {/* Rotas protegidas */}
-        <Route element={<ProtectedRoute />}>
-          {/* Adicione aqui as páginas que exigem login */}
-        </Route>
+          <Route element={<ProtectedRoute />}>
+            <Route path="/acervo" element={<Acervo />} />
+            <Route path="/livros/:id" element={<DetalhesLivro />} />
+          </Route>
+        */}
       </Routes>
     </BrowserRouter>
   );

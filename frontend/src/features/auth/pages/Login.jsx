@@ -1,11 +1,15 @@
+
 import "./Login.css";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { login } from "../services/authService";
+import { useAuth } from "../components/AuthContext";
 
 function Login() {
+  const navigate = useNavigate();
+  const { login: autenticar } = useAuth();
 
-  const [ matricula, setMatricula] = useState("");
+  const [matricula, setMatricula] = useState("");
   const [senha, setSenha] = useState("");
   const [manterConectado, setManterConectado] = useState(false);
   const [mostrarSenha, setMostrarSenha] = useState(false);
@@ -25,8 +29,15 @@ function Login() {
         manterConectado,
       });
 
-      // Aguardar a definição do formato de autenticação da API.
-      console.log("Resposta do login:", dados);
+      // Salva o usuário e o token no contexto
+      autenticar(
+        dados.user,
+        dados.access_token,
+        manterConectado
+      );
+
+      // Redireciona para o acervo
+      navigate("/acervo");
 
     } catch (error) {
       setErro(
@@ -85,20 +96,20 @@ function Login() {
         </header>
 
         <h1>Acesse sua conta</h1>
-        <p>Use as mesmas credenciais do SUAP.</p>
+        <p>Entre utilizando sua matrícula e senha.</p>
 
         <form onSubmit={handleSubmit}>
           <div>
-            <label htmlFor="matricula">
-              Matrícula
-            </label>
+            <label htmlFor="matricula">Matrícula</label>
 
             <input
               id="matricula"
               type="text"
               placeholder="Digite sua matrícula"
               value={matricula}
-              onChange={(event) => setMatricula(event.target.value)}
+              onChange={(event) =>
+                setMatricula(event.target.value)
+              }
               required
             />
           </div>
@@ -108,7 +119,9 @@ function Login() {
 
             <button
               type="button"
-              onClick={() => alert("Recuperação de senha ainda não implementada.")}
+              onClick={() =>
+                alert("Recuperação de senha ainda não implementada.")
+              }
             >
               Esqueci minha senha
             </button>
@@ -159,7 +172,6 @@ function Login() {
           Ainda não tem cadastro?{" "}
           <Link to="/cadastro">Cadastre-se</Link>
         </p>
-
       </section>
     </main>
   );

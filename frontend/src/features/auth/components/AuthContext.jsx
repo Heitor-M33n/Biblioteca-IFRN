@@ -8,32 +8,52 @@ export function AuthProvider({ children }) {
   const [token, setToken] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Verifica se existe uma sessão salva
   useEffect(() => {
-    const savedToken = localStorage.getItem("token");
-    const savedUser = localStorage.getItem("user");
+    try {
+      const savedToken =
+        localStorage.getItem("token") ||
+        sessionStorage.getItem("token");
 
-    if (savedToken && savedUser) {
-      setToken(savedToken);
-      setUser(JSON.parse(savedUser));
+      const savedUser =
+        localStorage.getItem("user") ||
+        sessionStorage.getItem("user");
+
+      if (savedToken && savedUser) {
+        setToken(savedToken);
+        setUser(JSON.parse(savedUser));
+      }
+    } catch (error) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      sessionStorage.removeItem("token");
+      sessionStorage.removeItem("user");
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   }, []);
 
-  // Salva os dados do usuário após o login
-  function login(userData, accessToken) {
-    localStorage.setItem("token", accessToken);
-    localStorage.setItem("user", JSON.stringify(userData));
+  function login(userData, accessToken, manterConectado) {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
+
+    const storage = manterConectado
+      ? localStorage
+      : sessionStorage;
+
+    storage.setItem("token", accessToken);
+    storage.setItem("user", JSON.stringify(userData));
 
     setToken(accessToken);
     setUser(userData);
   }
 
-  // Encerra a sessão
   function logout() {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
 
     setToken(null);
     setUser(null);
@@ -57,7 +77,6 @@ export function AuthProvider({ children }) {
   );
 }
 
-// Hook para acessar a autenticação
 export function useAuth() {
   const context = useContext(AuthContext);
 
