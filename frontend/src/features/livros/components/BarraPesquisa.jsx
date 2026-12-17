@@ -1,3 +1,5 @@
+import "./BarraPesquisa.css";
+
 function BarraPesquisa({
   pesquisa,
   setPesquisa,
@@ -7,6 +9,7 @@ function BarraPesquisa({
 }) {
   return (
     <form
+      className="barra"
       onSubmit={(e) => {
         e.preventDefault();
         onBuscar();

@@ -1,26 +1,15 @@
+import "./Sobre.css";
 import { Link } from "react-router-dom";
 
 function Sobre() {
   return (
-    <main>
-      <header>
-        <h2>SIABI</h2>
-        <p>Sistema de Bibliotecas - IFRN</p>
-
-        <nav>
-          <Link to="/acervo">Acervo</Link>
-          <Link to="/sobre">Sobre</Link>
-          <Link to="/cadastro">Cadastre-se</Link>
-          <Link to="/login">Entrar</Link>
-        </nav>
-      </header>
-
-      <section>
+    <main className="sobre container">
+      <section className="sobre-capa">
         <p>IFRN - Campus Pau dos Ferros</p>
         <h1>Biblioteca Paulo Freire</h1>
       </section>
 
-      <section>
+      <section className="sobre-colunas">
         <article>
           <h2>Sobre a biblioteca</h2>
 
@@ -48,9 +37,18 @@ function Sobre() {
           </p>
 
           <h3>Horário de funcionamento</h3>
-          <p>Segunda a sexta: 07:00 às 21:00</p>
-          <p>Sábado: 08:00 às 12:00</p>
-          <p>Domingo: Fechado</p>
+          <p className="sobre-horario">
+            <span>Segunda a sexta</span>
+            <span>07:00 às 21:00</span>
+          </p>
+          <p className="sobre-horario">
+            <span>Sábado</span>
+            <span>08:00 às 12:00</span>
+          </p>
+          <p className="sobre-horario">
+            <span>Domingo</span>
+            <span>Fechado</span>
+          </p>
 
           <h3>Telefone</h3>
           <p>(84) 4005-4107</p>

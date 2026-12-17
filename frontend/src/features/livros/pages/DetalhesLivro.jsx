@@ -1,4 +1,4 @@
-
+import "./DetalhesLivro.css";
 import { useParams } from "react-router-dom";
 import livros from "../data/livros";
 
@@ -30,16 +30,16 @@ function DetalhesLivro() {
   }
 
   return (
-    <main>
-      <nav>
+    <main className="detalhes container">
+      <nav className="detalhes-caminho">
         <a href="/acervo">Acervo</a> &gt;
         <span> {livro.genero} </span> &gt;
         <span> {livro.titulo}</span>
       </nav>
 
-      <section>
-        <div>
-          <div>
+      <section className="detalhes-colunas">
+        <div className="detalhes-lateral">
+          <div className="detalhes-capa">
             <p>Capa do livro não disponível</p>
           </div>
 
@@ -61,7 +61,7 @@ function DetalhesLivro() {
           </div>
         </div>
 
-        <div>
+        <div className="detalhes-conteudo">
           <p>{livro.genero}</p>
 
           <h1>{livro.titulo}</h1>
@@ -78,7 +78,7 @@ function DetalhesLivro() {
             </p>
           </section>
 
-          <section>
+          <section className="detalhes-info">
             <h3>Informações</h3>
 
             <div>

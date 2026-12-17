@@ -1,0 +1,37 @@
+
+:root {
+  /* Cores principais */
+  --color-primary: #25843d;
+  --color-primary-dark: #1b6530;
+
+  --color-secondary: #173a63;
+  --color-secondary-dark: #102b49;
+
+  /* Fundos */
+  --color-background: #f7f9fc;
+  --color-surface: #ffffff;
+
+  /* Textos */
+  --color-text: #253247;
+  --color-text-secondary: #64748b;
+
+  /* Bordas */
+  --color-border: #e2e8f0;
+
+  /* Estados */
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
+  --color-warning: #d97706;
+
+  /* Medidas */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* Sombras */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  /* Layout */
+  --container-width: 1200px;
+}

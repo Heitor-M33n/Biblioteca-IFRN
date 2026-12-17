@@ -1,0 +1,320 @@
+/* o protótipo do login não tem o cabeçalho geral */
+#root:has(.login) > header {
+  display: none;
+}
+
+/* ocupa a tela toda, mesmo que o #root tenha largura limitada */
+.login {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow-y: auto;
+  background: #fff;
+  color: #14213a;
+  font-family: "Geist", system-ui, "Segoe UI", sans-serif;
+  text-align: left;
+}
+
+.login *,
+.login *::before {
+  box-sizing: border-box;
+}
+
+.login h1,
+.login h2,
+.login p,
+.login blockquote {
+  margin: 0;
+}
+
+.login-lado {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 40px;
+  color: #fff;
+  background: linear-gradient(135deg, #18355f, #365884 45%, #4a8755);
+}
+
+.login-lado h1,
+.login-lado p {
+  color: #fff;
+}
+
+.login-lado header {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  column-gap: 10px;
+}
+
+.login-lado header::before {
+  grid-row: span 2;
+  height: 46px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2017%2023%22%3E%3Ccircle%20cx%3D%222.5%22%20cy%3D%222.5%22%20r%3D%222.5%22%20fill%3D%22%23d62d2d%22/%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2212%22%20y%3D%220%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%220%22%20y%3D%2212%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%226%22%20y%3D%2212%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%220%22%20y%3D%2218%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%226%22%20y%3D%2218%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E") center / contain no-repeat;
+  content: "";
+}
+
+.login-lado header h1 {
+  align-self: end;
+  font-size: 1rem;
+}
+
+.login-lado header p {
+  font-size: 0.85rem;
+}
+
+.login-lado header + div > p {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 0.75rem;
+}
+
+.login-lado header + div > h1 {
+  margin: 14px 0 22px;
+  font-size: 2rem;
+}
+
+.login-lado blockquote {
+  max-width: 420px;
+  padding-left: 16px;
+  border-left: 3px solid #3fae52;
+  line-height: 1.6;
+}
+
+.login-lado cite {
+  font-size: 0.8rem;
+  font-style: normal;
+  opacity: 0.8;
+}
+
+.login-lado cite::before {
+  content: "— ";
+}
+
+.login-lado > div:last-child {
+  display: flex;
+  gap: 14px;
+}
+
+.login-lado article {
+  min-width: 120px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.login-lado article p {
+  font-size: 0.75rem;
+}
+
+.login-lado article strong {
+  font-size: 1.25rem;
+}
+
+.login-painel {
+  display: flex;
+  flex-direction: column;
+  width: min(100% - 48px, 322px);
+  margin: auto;
+  padding: 32px 0;
+}
+
+.login-painel header {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  column-gap: 10px;
+  margin-bottom: 28px;
+}
+
+.login-painel header::before {
+  grid-row: span 2;
+  height: 38px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2017%2023%22%3E%3Ccircle%20cx%3D%222.5%22%20cy%3D%222.5%22%20r%3D%222.5%22%20fill%3D%22%23d62d2d%22/%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%232f9e41%22/%3E%3Crect%20x%3D%2212%22%20y%3D%220%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%232f9e41%22/%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%232f9e41%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%232f9e41%22/%3E%3Crect%20x%3D%220%22%20y%3D%2212%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%232f9e41%22/%3E%3Crect%20x%3D%226%22%20y%3D%2212%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%232f9e41%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%232f9e41%22/%3E%3Crect%20x%3D%220%22%20y%3D%2218%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%232f9e41%22/%3E%3Crect%20x%3D%226%22%20y%3D%2218%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%232f9e41%22/%3E%3C/svg%3E") center / contain no-repeat;
+  content: "";
+}
+
+.login-painel header h2 {
+  align-self: end;
+  font-size: 1rem;
+}
+
+.login-painel header p {
+  font-size: 0.72rem;
+  color: #5b677c;
+}
+
+.login-painel > h1 {
+  font-size: 1.3rem;
+  color: #0c2d58;
+}
+
+.login-painel > h1 + p {
+  margin-bottom: 20px;
+  font-size: 0.8rem;
+  color: #5b677c;
+}
+
+.login-painel form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-painel label {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.login-painel input:not([type="checkbox"]) {
+  width: 100%;
+  height: 42px;
+  margin-top: 6px;
+  padding: 0 14px;
+  border: 1px solid #d5dbe5;
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.login-senha {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+
+.login-senha input {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  padding-right: 44px !important;
+}
+
+.login-senha button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.login-senha > button:not(.login-olho) {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 0;
+  color: #1d4f99;
+  font: inherit;
+  font-size: 0.78rem;
+}
+
+/* o texto continua lá para leitores de tela; aparece só o ícone */
+.login-senha .login-olho {
+  position: absolute;
+  right: 6px;
+  bottom: 5px;
+  width: 32px;
+  height: 32px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%235b677c%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M2%2012s3-7%2010-7%2010%207%2010%207-3%207-10%207S2%2012%202%2012Z%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22/%3E%3C/svg%3E") center / 18px no-repeat;
+  font-size: 0;
+}
+
+.login-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-check input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: #268531;
+}
+
+.login-painel button[type="submit"],
+.login-painel > button {
+  height: 42px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-painel button[type="submit"] {
+  border: 0;
+  background: #268531;
+  color: #fff;
+}
+
+.login-painel button:disabled {
+  opacity: 0.7;
+}
+
+.login-painel > button {
+  border: 1px solid #d5dbe5;
+  background: #fff;
+  color: #0c2d58;
+}
+
+.login-painel [role="alert"] {
+  color: #b42318;
+  font-size: 0.8rem;
+}
+
+.login-ou {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 0;
+  font-size: 0.75rem;
+  color: #5b677c;
+}
+
+.login-ou::before,
+.login-ou::after {
+  flex: 1;
+  height: 1px;
+  background: #e4e8ef;
+  content: "";
+}
+
+.login-painel > button + p {
+  margin: 16px 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #5b677c;
+}
+
+.login-painel a {
+  color: #0c2d58;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-nota {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #eef4fc;
+  color: #1d4f99;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 800px) {
+  .login {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+
+  .login-lado {
+    padding: 24px;
+  }
+
+  .login-lado blockquote,
+  .login-lado > div:last-child {
+    display: none;
+  }
+}

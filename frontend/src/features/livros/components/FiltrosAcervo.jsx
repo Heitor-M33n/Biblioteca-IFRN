@@ -1,3 +1,5 @@
+import "./FiltrosAcervo.css";
+
 const generos = [
   "Administração",
   "Computação",
@@ -23,7 +25,7 @@ function FiltrosAcervo({
   onLimpar,
 }) {
   return (
-    <aside>
+    <aside className="filtros">
       <h2>Filtros</h2>
 
       <button type="button" onClick={onLimpar}>

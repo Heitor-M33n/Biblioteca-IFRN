@@ -1,4 +1,4 @@
-
+import "./Login.css";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { login } from "../services/authService";
@@ -43,8 +43,8 @@ function Login() {
   }
 
   return (
-    <main>
-      <section>
+    <main className="login">
+      <section className="login-lado">
         <header>
           <h1>Instituto Federal</h1>
           <p>Rio Grande do Norte</p>
@@ -83,7 +83,7 @@ function Login() {
         </div>
       </section>
 
-      <section>
+      <section className="login-painel">
         <header>
           <h2>SIABI</h2>
           <p>Sistema de Bibliotecas do IFRN</p>
@@ -108,7 +108,7 @@ function Login() {
             />
           </div>
 
-          <div>
+          <div className="login-senha">
             <label htmlFor="senha">Senha</label>
 
             <button
@@ -128,6 +128,7 @@ function Login() {
             />
 
             <button
+              className="login-olho"
               type="button"
               onClick={() => setMostrarSenha(!mostrarSenha)}
             >
@@ -135,7 +136,7 @@ function Login() {
             </button>
           </div>
 
-          <div>
+          <div className="login-check">
             <input
               id="manterConectado"
               type="checkbox"
@@ -157,7 +158,7 @@ function Login() {
           </button>
         </form>
 
-        <p>ou</p>
+        <p className="login-ou">ou</p>
 
         <button type="button" onClick={consultarAcervo}>
           Consultar acervo como visitante
@@ -168,7 +169,7 @@ function Login() {
           <Link to="/cadastro">Cadastre-se</Link>
         </p>
 
-        <p>
+        <p className="login-nota">
           Protótipo: a autenticação estará disponível após
           a integração com a API.
         </p>

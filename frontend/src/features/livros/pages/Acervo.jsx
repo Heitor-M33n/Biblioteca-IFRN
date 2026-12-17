@@ -1,8 +1,8 @@
-
 import { useState } from "react";
 
 import livros from "../data/livros";
 import { Link } from "react-router-dom";
+import "./Acervo.css";
 
 import BarraPesquisa from "../components/BarraPesquisa";
 import FiltrosAcervo from "../components/FiltrosAcervo";
@@ -55,6 +55,9 @@ function Acervo() {
     );
   }
 
+  const livrosNovos = livros.filter((livro) => livro.novo);
+  const novidades = (livrosNovos.length > 0 ? livrosNovos : livros).slice(0, 4);
+
   function limparFiltros() {
     setPesquisa("");
     setPesquisaAplicada("");
@@ -67,48 +70,54 @@ function Acervo() {
     setPesquisaAplicada(pesquisa);
   }
 
-  return (
-    <main>
-      <section>
-        <p>
-          Biblioteca Pau dos Ferros - Campus Pau dos Ferros
-        </p>
+  
+return (
+  <main className="acervo-page">
+    <section className="acervo-intro">
+      <p className="acervo-local">
+        Biblioteca Paulo Freire - Campus Pau dos Ferros
+      </p>
 
-        <h1>Consultar acervo</h1>
+      <h1>Consultar acervo</h1>
 
-        <BarraPesquisa
-          pesquisa={pesquisa}
-          setPesquisa={setPesquisa}
-          campo={campo}
-          setCampo={setCampo}
-          onBuscar={pesquisar}
-        />
+      <p className="acervo-descricao">
+        Encontre livros disponíveis no acervo da nossa biblioteca.
+      </p>
 
-        <div>
-          <span>Sugestões: </span>
+      <BarraPesquisa
+        pesquisa={pesquisa}
+        setPesquisa={setPesquisa}
+        campo={campo}
+        setCampo={setCampo}
+        onBuscar={pesquisar}
+      />
 
-          {[
-            { texto: "Paulo Freire", campo: "autor" },
-            { texto: "Machado de Assis", campo: "autor" },
-            { texto: "Algoritmos", campo: "titulo" },
-            { texto: "Cálculo", campo: "titulo" },
-          ].map((sugestao) => (
-            <button
-              key={sugestao.texto}
-              type="button"
-              onClick={() => {
-                setCampo(sugestao.campo);
-                setPesquisa(sugestao.texto);
-                setPesquisaAplicada(sugestao.texto);
-              }}
-            >
-              {sugestao.texto}
-            </button>
-          ))}
-        </div>
-      </section>
+      <div className="acervo-sugestoes">
+        <span>Sugestões:</span>
 
-      <section>
+        {[
+          { texto: "Paulo Freire", campo: "autor" },
+          { texto: "Machado de Assis", campo: "autor" },
+          { texto: "Algoritmos", campo: "titulo" },
+          { texto: "Cálculo", campo: "titulo" },
+        ].map((sugestao) => (
+          <button
+            key={sugestao.texto}
+            type="button"
+            onClick={() => {
+              setCampo(sugestao.campo);
+              setPesquisa(sugestao.texto);
+              setPesquisaAplicada(sugestao.texto);
+            }}
+          >
+            {sugestao.texto}
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <section className="acervo-conteudo">
+      <aside className="acervo-filtros">
         <FiltrosAcervo
           generoSelecionado={generoSelecionado}
           setGeneroSelecionado={setGeneroSelecionado}
@@ -116,17 +125,19 @@ function Acervo() {
           setDisponibilidade={setDisponibilidade}
           onLimpar={limparFiltros}
         />
+      </aside>
 
-        <div>
+      <div className="acervo-resultados">
+        <div className="acervo-toolbar">
+          <p>
+            <strong>{livrosOrdenados.length}</strong> títulos encontrados
+          </p>
 
-          <div>
-            <p>
-              {livrosOrdenados.length} títulos encontrados
-            </p>
-
+          <div className="acervo-controles">
             <select
               value={ordenacao}
               onChange={(e) => setOrdenacao(e.target.value)}
+              aria-label="Ordenar livros"
             >
               <option value="relevancia">Relevância</option>
               <option value="titulo">Título</option>
@@ -135,6 +146,7 @@ function Acervo() {
 
             <button
               type="button"
+              className={visualizacao === "grade" ? "visualizacao-ativa" : ""}
               onClick={() => setVisualizacao("grade")}
             >
               Grade
@@ -142,74 +154,98 @@ function Acervo() {
 
             <button
               type="button"
+              className={visualizacao === "lista" ? "visualizacao-ativa" : ""}
               onClick={() => setVisualizacao("lista")}
             >
               Lista
             </button>
           </div>
-
-         <section>
-  <h2>Todos os livros</h2>
-
-  {livrosOrdenados.length > 0 ? (
-    visualizacao === "grade" ? (
-
-     
-      <div>
-        {livrosOrdenados.map((livro) => (
-          <div key={livro.id}>
-             <LivroCard livro={livro} />
-
-             <Link to={`/livros/${livro.id}`}>
-             Ver detalhes
-            </Link>
-          </div>
-        ))}
-      </div>
-
-    ) : (
-
-      <table>
-        <thead>
-          <tr>
-            <th>Título</th>
-            <th>Autor</th>
-            <th>Gênero</th>
-            <th>Status</th>
-            <th>Exemplares</th>
-            <th>Ações</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {livrosOrdenados.map((livro) => (
-            <tr key={livro.id}>
-              <td>{livro.titulo}</td>
-              <td>{livro.autor}</td>
-              <td>{livro.genero}</td>
-              <td>{livro.status}</td>
-              <td>
-                {livro.exemplares}/{livro.totalExemplares}
-              </td>
-              <td>
-                <Link to={`/livros/${livro.id}`}>
-                  Ver detalhes
-                </Link>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-
-    )
-  ) : (
-    <p>Nenhum livro encontrado.</p>
-  )}
-</section> 
         </div>
-      </section>
-    </main>
-  );
+
+        <section className="acervo-novidades">
+          <h2>Novidades no acervo</h2>
+
+          <div className="acervo-novidades-lista">
+            {novidades.map((livro) => (
+              <Link key={livro.id} to={`/livros/${livro.id}`}>
+                <div className="acervo-novidade-capa">
+                  {livro.capa ? (
+                    <img src={livro.capa} alt={`Capa do livro ${livro.titulo}`} />
+                  ) : (
+                    "Capa indisponível"
+                  )}
+                </div>
+
+                <span>{livro.titulo}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="acervo-listagem">
+          <h2>Todos os livros</h2>
+
+          {livrosOrdenados.length > 0 ? (
+            visualizacao === "grade" ? (
+              <div className="livros-grade">
+                {livrosOrdenados.map((livro) => (
+                  <div className="livro-item" key={livro.id}>
+                    <LivroCard livro={livro} />
+
+                    <Link
+                      className="livro-detalhes-link"
+                      to={`/livros/${livro.id}`}
+                    >
+                      Ver detalhes
+                    </Link>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="tabela-container">
+                <table className="livros-tabela">
+                  <thead>
+                    <tr>
+                      <th>Título</th>
+                      <th>Autor</th>
+                      <th>Gênero</th>
+                      <th>Status</th>
+                      <th>Exemplares</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {livrosOrdenados.map((livro) => (
+                      <tr key={livro.id}>
+                        <td>{livro.titulo}</td>
+                        <td>{livro.autor}</td>
+                        <td>{livro.genero}</td>
+                        <td>{livro.status}</td>
+                        <td>
+                          {livro.exemplares}/{livro.totalExemplares}
+                        </td>
+                        <td>
+                          <Link to={`/livros/${livro.id}`}>
+                            Ver detalhes
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )
+          ) : (
+            <p className="acervo-vazio">
+              Nenhum livro encontrado.
+            </p>
+          )}
+        </section>
+      </div>
+    </section>
+  </main>
+);
 }
 
 export default Acervo;

@@ -1,4 +1,6 @@
+
 import { Link, NavLink, useLocation } from "react-router-dom";
+import "./Header.css";
 
 function Header() {
   const location = useLocation();
@@ -8,19 +10,19 @@ function Header() {
     location.pathname.startsWith("/livros/");
 
   return (
-    <header>
-      <div>
-        <Link to="/acervo">
+    <header className="header">
+      <div className="header-brand">
+        <Link to="/acervo" className="header-logo">
           <strong>SIABI</strong>
           <span>Sistema de Bibliotecas - IFRN</span>
         </Link>
       </div>
 
-      <div>
+      <div className="header-campus">
         <span>Campus Pau dos Ferros</span>
       </div>
 
-      <nav>
+      <nav className="header-nav">
         <NavLink
           to="/acervo"
           className={isAcervo ? "active" : ""}
@@ -37,7 +39,7 @@ function Header() {
         </NavLink>
       </nav>
 
-      <Link to="/login">
+      <Link to="/login" className="header-login">
         Entrar
       </Link>
     </header>

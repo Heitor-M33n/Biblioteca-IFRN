@@ -1,0 +1,218 @@
+.cadastro {
+  --verde: #1a7f3c;
+  --verde-claro: #e8f5ec;
+  --azul: #12284c;
+  --cinza: #667085;
+  --borda: #dfe4ea;
+
+  padding: 36px 16px 64px;
+  background: #fff;
+  font-family: "Geist", system-ui, sans-serif;
+}
+
+.cadastro *,
+.cadastro *::before,
+.cadastro *::after {
+  box-sizing: border-box;
+}
+
+.cadastro-conteudo {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Topo */
+.cadastro-etiqueta {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--verde-claro);
+  color: var(--verde);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.cadastro h1 {
+  margin: 0 0 6px;
+  color: var(--azul);
+  font-size: 2rem;
+}
+
+.cadastro-intro {
+  margin: 0 0 24px;
+  color: var(--cinza);
+  font-size: 0.9rem;
+}
+
+/* Cartões */
+.cadastro-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cadastro-bloco {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+  padding: 20px 22px;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+
+.cadastro-bloco h3 {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--azul);
+}
+
+.cadastro-bloco h3 + p {
+  grid-column: 1 / -1;
+  margin: -10px 0 4px;
+  color: var(--cinza);
+  font-size: 0.8rem;
+}
+
+/* Tipo de usuário */
+.cadastro-tipos {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.cadastro-tipos label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--borda);
+  border-radius: 10px;
+  color: var(--azul);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cadastro-tipos label:has(input:checked) {
+  border-color: var(--verde);
+  background: var(--verde-claro);
+}
+
+.cadastro-tipos input {
+  display: none;
+}
+
+.cadastro-tipos small {
+  color: var(--cinza);
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+/* Campos */
+.cadastro-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cadastro-campo-largo {
+  grid-column: 1 / -1;
+}
+
+.cadastro-campo label {
+  color: var(--azul);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.cadastro-campo input,
+.cadastro-campo select {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #c9d0da;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+.cadastro-campo input:focus,
+.cadastro-campo select:focus {
+  outline: 2px solid var(--verde);
+  border-color: var(--verde);
+}
+
+.cadastro-campo small {
+  color: var(--cinza);
+  font-size: 0.72rem;
+}
+
+/* Termos */
+.cadastro-termos {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+
+.cadastro-termos input {
+  accent-color: var(--verde);
+}
+
+.cadastro-termos span,
+.cadastro-rodape span {
+  color: var(--verde);
+  font-weight: 700;
+}
+
+/* Erro */
+.cadastro-erro {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fdecea;
+  color: #b42318;
+  font-size: 0.88rem;
+}
+
+/* Rodapé */
+.cadastro-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cadastro-rodape a {
+  color: var(--cinza);
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.cadastro-rodape button {
+  height: 40px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--verde);
+  color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cadastro-rodape button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .cadastro-bloco,
+  .cadastro-tipos {
+    grid-template-columns: 1fr;
+  }
+}

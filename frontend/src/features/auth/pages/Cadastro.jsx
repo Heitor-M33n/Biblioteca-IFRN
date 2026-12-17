@@ -1,4 +1,4 @@
-
+import "./Cadastro.css";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { cadastrar } from "../services/authService";
@@ -68,34 +68,23 @@ function Cadastro() {
   }
 
   return (
-    <main>
-      <header>
-        <h2>SIABI</h2>
-        <p>Sistema de Bibliotecas - IFRN</p>
-
-        <nav>
-          <Link to="/acervo">Acervo</Link>
-          <Link to="/sobre">Sobre</Link>
-          <Link to="/login">Entrar</Link>
-        </nav>
-      </header>
-
-      <section>
-        <p>Novo usuário</p>
+    <main className="cadastro">
+      <section className="cadastro-conteudo">
+        <p className="cadastro-etiqueta">Novo usuário</p>
 
         <h1>Cadastro de usuário</h1>
 
-        <p>
+        <p className="cadastro-intro">
           Cadastre-se para reservar livros, renovar empréstimos
           e acompanhar seu histórico na Biblioteca Paulo Freire.
         </p>
 
-        <form onSubmit={handleSubmit}>
-          <section>
+        <form className="cadastro-form" onSubmit={handleSubmit}>
+          <section className="cadastro-bloco">
             <h3>Vínculo com o IFRN</h3>
             <p>Selecione o tipo de usuário.</p>
 
-            <div>
+            <div className="cadastro-tipos">
               <label>
                 <input
                   type="radio"
@@ -143,11 +132,11 @@ function Cadastro() {
             </div>
           </section>
 
-          <section>
+          <section className="cadastro-bloco">
             <h3>Dados pessoais</h3>
             <p>Informações para identificação no balcão.</p>
 
-            <div>
+            <div className="cadastro-campo cadastro-campo-largo">
               <label htmlFor="nome">Nome completo *</label>
 
               <input
@@ -162,7 +151,7 @@ function Cadastro() {
 
             {tipoUsuario !== "visitante" && (
               <>
-                <div>
+                <div className="cadastro-campo">
                   <label htmlFor="matricula">Matrícula *</label>
 
                   <input
@@ -177,7 +166,7 @@ function Cadastro() {
                   />
                 </div>
 
-                <div>
+                <div className="cadastro-campo">
                   <label htmlFor="curso">Curso *</label>
 
                   <select
@@ -198,7 +187,7 @@ function Cadastro() {
               </>
             )}
 
-            <div>
+            <div className="cadastro-campo">
               <label htmlFor="email">E-mail *</label>
 
               <input
@@ -211,7 +200,7 @@ function Cadastro() {
               />
             </div>
 
-            <div>
+            <div className="cadastro-campo">
               <label htmlFor="telefone">
                 Telefone / WhatsApp
               </label>
@@ -228,14 +217,14 @@ function Cadastro() {
             </div>
           </section>
 
-          <section>
+          <section className="cadastro-bloco">
             <h3>Acesso ao sistema</h3>
 
             <p>
               Você usará o e-mail ou a matrícula para entrar.
             </p>
 
-            <div>
+            <div className="cadastro-campo">
               <label htmlFor="senha">Senha *</label>
 
               <input
@@ -251,7 +240,7 @@ function Cadastro() {
               <small>Mínimo de 8 caracteres.</small>
             </div>
 
-            <div>
+            <div className="cadastro-campo">
               <label htmlFor="confirmarSenha">
                 Confirmar senha *
               </label>
@@ -269,7 +258,7 @@ function Cadastro() {
               />
             </div>
 
-            <div>
+            <div className="cadastro-termos">
               <input
                 id="termos"
                 type="checkbox"
@@ -280,16 +269,15 @@ function Cadastro() {
               />
 
               <label htmlFor="termos">
-                Li e concordo com o regulamento de empréstimos
-                das bibliotecas do IFRN.
+                Li e concordo com o <span>regulamento de empréstimos</span> das bibliotecas do IFRN.
               </label>
             </div>
           </section>
 
-          {erro && <p role="alert">{erro}</p>}
+          {erro && <p className="cadastro-erro" role="alert">{erro}</p>}
 
-          <div>
-            <Link to="/login">Já possui cadastro? Entrar</Link>
+          <div className="cadastro-rodape">
+            <Link to="/login">Já possui cadastro? <span>Entrar</span></Link>
 
             <button type="submit" disabled={carregando}>
               {carregando ? "Salvando..." : "Salvar cadastro"}
