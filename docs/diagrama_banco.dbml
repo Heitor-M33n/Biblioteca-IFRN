@@ -1,0 +1,86 @@
+Project biblioteca_ifrn {
+  database_type: 'PostgreSQL'
+  Note: 'Modelo do sistema de bibliotecas do IFRN.'
+}
+
+Enum tipo_usuario {
+  administrador
+  comum
+}
+
+Enum situacao_exemplar {
+  disponivel
+  emprestimo
+  consulta_local
+  indisponivel
+}
+
+Enum status_emprestimo {
+  ativo
+  devolvido
+  perdido
+}
+
+Table usuario {
+  id serial [pk, not null]
+  nome varchar(150) [not null]
+  email varchar(150) [not null, unique]
+  cpf char(11) [not null, unique]
+  telefone varchar(20)
+  tipo tipo_usuario [not null, note: 'Tipo de usuário cadastrado no sistema.']
+  matricula varchar(20) [unique]
+  senha_hash varchar(255) [not null]
+  criado_em timestamp [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table categoria {
+  id serial [pk, not null]
+  nome varchar(60) [not null, unique, note: 'Área de conhecimento do livro, como matemática, literatura, química ou informática.']
+}
+
+Table livro {
+  id serial [pk, not null]
+  titulo varchar(200) [not null]
+  autor varchar(150) [not null]
+  editora varchar(100)
+  ano_publicacao smallint
+  isbn varchar(17) [unique]
+  descricao text
+  capa_url varchar(255)
+  categoria_id int [not null]
+}
+
+Table exemplar {
+  id serial [pk, not null]
+  livro_id int [not null]
+  biblioteca_id int [not null]
+  tombo varchar(20) [not null, unique]
+  situacao situacao_exemplar [not null]
+  observacao varchar(100) [note: 'Detalha exceções como exemplar perdido ou danificado quando a situação for indisponível.']
+}
+
+Table biblioteca {
+  id serial [pk, not null]
+  nome varchar(120) [not null]
+  campus varchar(80) [not null]
+  endereco varchar(200) [not null]
+  telefone varchar(20)
+  email varchar(150)
+  horario varchar(120)
+}
+
+Table emprestimo {
+  id serial [pk, not null]
+  usuario_id int [not null]
+  exemplar_id int [not null]
+  data_emprestimo date [not null]
+  data_prevista date [not null]
+  data_devolucao date
+  status status_emprestimo [not null]
+}
+
+Ref: livro.categoria_id > categoria.id
+Ref: exemplar.livro_id > livro.id
+Ref: exemplar.biblioteca_id > biblioteca.id
+Ref: emprestimo.usuario_id > usuario.id
+Ref: emprestimo.exemplar_id > exemplar.id
