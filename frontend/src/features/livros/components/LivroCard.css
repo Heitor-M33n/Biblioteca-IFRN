@@ -1,11 +1,12 @@
+
 .livro-card {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
+  align-items: center;
+  gap: 8px;
   height: 100%;
-  padding: 8px;
-  text-align: left;
+  padding: 12px;
+  text-align: center;
   background: var(--branco);
   border: 1px solid var(--borda);
   border-radius: var(--raio-lg);
@@ -43,15 +44,19 @@
   border-radius: var(--raio-sm);
   background: #eef1f6;
   font-size: 0.72rem;
+  text-align: center;
 }
 
 .livro-card-titulo {
   font-size: 0.95rem;
+  margin: 0;
+  text-align: center;
 }
 
 .livro-card-autor {
   font-size: 0.82rem;
   color: var(--texto-suave);
+  text-align: center;
 }
 
 .livro-card-status {
@@ -61,24 +66,23 @@
   background: #eef1f6;
   font-size: 0.75rem;
   font-weight: 500;
+  text-align: center;
 }
 
 .livro-card-exemplares {
   font-size: 0.75rem;
   color: var(--texto-suave);
+  text-align: center;
 }
 
 .livro-card-link {
   display: flex;
   flex-direction: column;
+  align-items: center;
   width: 100%;
   color: inherit;
   text-decoration: none;
-}
-
-.livro-card-titulo {
-  font-size: 0.95rem;
-  margin: 0;
+  text-align: center;
 }
 
 .livro-card-link:hover .livro-card-titulo {

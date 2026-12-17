@@ -33,15 +33,17 @@ function Header() {
         <NavLink to="/sobre">
           Sobre
         </NavLink>
-
-        <NavLink to="/cadastro">
-          Cadastre-se
-        </NavLink>
       </nav>
 
-      <Link to="/login" className="header-login">
-        Entrar
-      </Link>
+      <div className="header-actions">
+        <Link to="/cadastro" className="header-cadastro">
+          Cadastre-se
+        </Link>
+
+        <Link to="/login" className="header-login">
+          Entrar
+        </Link>
+      </div>
     </header>
   );
 }
