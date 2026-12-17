@@ -79,7 +79,7 @@
 .cadastro-tipos {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
 }
 
@@ -149,20 +149,6 @@
   font-size: 0.72rem;
 }
 
-/* Termos */
-.cadastro-termos {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.8rem;
-}
-
-.cadastro-termos input {
-  accent-color: var(--verde);
-}
-
-.cadastro-termos span,
 .cadastro-rodape span {
   color: var(--verde);
   font-weight: 700;
@@ -214,5 +200,16 @@
   .cadastro-bloco,
   .cadastro-tipos {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .cadastro-rodape {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cadastro-rodape button {
+    width: 100%;
   }
 }

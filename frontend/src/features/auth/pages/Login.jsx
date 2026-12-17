@@ -1,12 +1,11 @@
 import "./Login.css";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { login } from "../services/authService";
 
 function Login() {
-  const navigate = useNavigate();
 
-  const [email, setEmail] = useState("");
+  const [ matricula, setMatricula] = useState("");
   const [senha, setSenha] = useState("");
   const [manterConectado, setManterConectado] = useState(false);
   const [mostrarSenha, setMostrarSenha] = useState(false);
@@ -21,7 +20,7 @@ function Login() {
       setCarregando(true);
 
       const dados = await login({
-        identificador: email,
+        identificador: matricula,
         senha,
         manterConectado,
       });
@@ -36,10 +35,6 @@ function Login() {
     } finally {
       setCarregando(false);
     }
-  }
-
-  function consultarAcervo() {
-    navigate("/acervo");
   }
 
   return (
@@ -94,16 +89,16 @@ function Login() {
 
         <form onSubmit={handleSubmit}>
           <div>
-            <label htmlFor="identificador">
-              E-mail ou matrícula
+            <label htmlFor="matricula">
+              Matrícula
             </label>
 
             <input
-              id="identificador"
+              id="matricula"
               type="text"
-              placeholder="Digite seu e-mail ou matrícula"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
+              placeholder="Digite sua matrícula"
+              value={matricula}
+              onChange={(event) => setMatricula(event.target.value)}
               required
             />
           </div>
@@ -160,19 +155,11 @@ function Login() {
 
         <p className="login-ou">ou</p>
 
-        <button type="button" onClick={consultarAcervo}>
-          Consultar acervo como visitante
-        </button>
-
         <p>
           Ainda não tem cadastro?{" "}
           <Link to="/cadastro">Cadastre-se</Link>
         </p>
 
-        <p className="login-nota">
-          Protótipo: a autenticação estará disponível após
-          a integração com a API.
-        </p>
       </section>
     </main>
   );
