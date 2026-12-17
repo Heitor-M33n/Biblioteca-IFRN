@@ -1,0 +1,141 @@
+
+.home {
+  min-height: calc(100vh - 80px);
+  background: #f5f7f5;
+  color: #1b3025;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-header {
+  padding: 28px 8%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #ffffff;
+}
+
+.home-header h1 {
+  font-size: 30px;
+  color: #176b43;
+  margin: 0;
+}
+
+.home-header span {
+  font-size: 13px;
+  color: #64756a;
+}
+
+.home-hero {
+  flex: 1;
+  padding: 80px 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 55px;
+}
+
+.home-content {
+  max-width: 650px;
+}
+
+.home-tag {
+  color: #176b43;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.home-content h2 {
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.1;
+  margin: 18px 0;
+}
+
+.home-content p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #64756a;
+}
+
+.home-buttons {
+  display: flex;
+  gap: 14px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.home-button {
+  padding: 14px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.home-button.primary {
+  background: #176b43;
+  color: white;
+}
+
+.home-button.primary:hover {
+  background: #105333;
+}
+
+.home-button.secondary {
+  border: 1px solid #176b43;
+  color: #176b43;
+}
+
+.home-button.secondary:hover {
+  background: #e5efe8;
+}
+
+.home-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.home-info div {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e2e9e3;
+}
+
+.home-info h3 {
+  color: #176b43;
+  margin-top: 0;
+}
+
+.home-info p {
+  color: #64756a;
+  line-height: 1.5;
+}
+
+.home-footer {
+  padding: 22px;
+  text-align: center;
+  color: #64756a;
+  font-size: 13px;
+  background: white;
+}
+
+@media (max-width: 700px) {
+  .home-hero {
+    padding: 55px 7%;
+  }
+
+  .home-info {
+    grid-template-columns: 1fr;
+  }
+
+  .home-buttons {
+    flex-direction: column;
+  }
+
+  .home-button {
+    text-align: center;
+  }
+}

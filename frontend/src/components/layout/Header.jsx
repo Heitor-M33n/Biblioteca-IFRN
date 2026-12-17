@@ -12,7 +12,7 @@ function Header() {
   return (
     <header className="header">
       <div className="header-brand">
-        <Link to="/acervo" className="header-logo">
+        <Link to="/" className="header-logo">
           <strong>SIABI</strong>
           <span>Sistema de Bibliotecas - IFRN</span>
         </Link>

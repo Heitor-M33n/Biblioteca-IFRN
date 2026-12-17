@@ -1,10 +1,10 @@
+
 import "./DetalhesLivro.css";
 import { useParams } from "react-router-dom";
 import livros from "../data/livros";
 
 function DetalhesLivro() {
   const { id } = useParams();
-
 
   const livro = livros.find(
     (livro) => livro.id === Number(id)
@@ -17,16 +17,6 @@ function DetalhesLivro() {
   function compartilharLivro() {
     navigator.clipboard.writeText(window.location.href);
     alert("Link copiado!");
-  }
-
-  function consultarDisponibilidade() {
-    document.getElementById("exemplares")?.scrollIntoView({
-      behavior: "smooth",
-    });
-  }
-
-  function reservarLivro() {
-    alert("Funcionalidade de reserva ainda não implementada.");
   }
 
   return (
@@ -43,22 +33,9 @@ function DetalhesLivro() {
             <p>Capa do livro não disponível</p>
           </div>
 
-          <button onClick={consultarDisponibilidade}>
-            Consultar disponibilidade
-          </button>
-
-          <button onClick={reservarLivro}>
-            Reservar
-          </button>
-
           <button onClick={compartilharLivro}>
             Compartilhar
           </button>
-
-          <div>
-            <h4>ONDE ENCONTRAR</h4>
-            <p>Localização não informada.</p>
-          </div>
         </div>
 
         <div className="detalhes-conteudo">
@@ -73,7 +50,7 @@ function DetalhesLivro() {
 
             <p>
               {livro.exemplares > 0
-                ? `${livro.exemplares} de ${livro.totalExemplares} exemplares disponíveis para empréstimo`
+                ? `${livro.exemplares} de ${livro.totalExemplares} exemplares disponíveis`
                 : "Nenhum exemplar disponível no momento"}
             </p>
           </section>

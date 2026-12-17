@@ -8,8 +8,8 @@ export function AuthProvider({ children }) {
   const [token, setToken] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Verifica se existe uma sessão salva
   useEffect(() => {
+  try {
     const savedToken = localStorage.getItem("token");
     const savedUser = localStorage.getItem("user");
 
@@ -17,11 +17,14 @@ export function AuthProvider({ children }) {
       setToken(savedToken);
       setUser(JSON.parse(savedUser));
     }
-
+  } catch (error) {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+  } finally {
     setLoading(false);
-  }, []);
+  }
+}, []);
 
-  // Salva os dados do usuário após o login
   function login(userData, accessToken) {
     localStorage.setItem("token", accessToken);
     localStorage.setItem("user", JSON.stringify(userData));
@@ -57,7 +60,6 @@ export function AuthProvider({ children }) {
   );
 }
 
-// Hook para acessar a autenticação
 export function useAuth() {
   const context = useContext(AuthContext);
 

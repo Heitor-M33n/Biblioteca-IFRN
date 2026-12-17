@@ -1,12 +1,15 @@
+
 import "./Login.css";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { login } from "../services/authService";
+import { useAuth } from "../components/AuthContext";
 
 function Login() {
   const navigate = useNavigate();
+  const { login: autenticar } = useAuth();
 
-  const [email, setEmail] = useState("");
+  const [matricula, setMatricula] = useState("");
   const [senha, setSenha] = useState("");
   const [manterConectado, setManterConectado] = useState(false);
   const [mostrarSenha, setMostrarSenha] = useState(false);
@@ -21,13 +24,16 @@ function Login() {
       setCarregando(true);
 
       const dados = await login({
-        identificador: email,
+        identificador: matricula,
         senha,
         manterConectado,
       });
 
-      // Aguardar a definição do formato de autenticação da API.
-      console.log("Resposta do login:", dados);
+      // Salva o usuário e o token no contexto
+      autenticar(dados.user, dados.access_token);
+
+      // Redireciona para o acervo
+      navigate("/acervo");
 
     } catch (error) {
       setErro(
@@ -36,10 +42,6 @@ function Login() {
     } finally {
       setCarregando(false);
     }
-  }
-
-  function consultarAcervo() {
-    navigate("/acervo");
   }
 
   return (
@@ -90,20 +92,20 @@ function Login() {
         </header>
 
         <h1>Acesse sua conta</h1>
-        <p>Use as mesmas credenciais do SUAP.</p>
+        <p>Entre utilizando sua matrícula e senha.</p>
 
         <form onSubmit={handleSubmit}>
           <div>
-            <label htmlFor="identificador">
-              E-mail ou matrícula
-            </label>
+            <label htmlFor="matricula">Matrícula</label>
 
             <input
-              id="identificador"
+              id="matricula"
               type="text"
-              placeholder="Digite seu e-mail ou matrícula"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
+              value={matricula}
+              onChange={(event) =>
+                setMatricula(event.target.value)
+              }
+              placeholder="Digite sua matrícula"
               required
             />
           </div>
@@ -113,7 +115,9 @@ function Login() {
 
             <button
               type="button"
-              onClick={() => alert("Recuperação de senha ainda não implementada.")}
+              onClick={() =>
+                alert("Recuperação de senha ainda não implementada.")
+              }
             >
               Esqueci minha senha
             </button>
@@ -160,10 +164,6 @@ function Login() {
 
         <p className="login-ou">ou</p>
 
-        <button type="button" onClick={consultarAcervo}>
-          Consultar acervo como visitante
-        </button>
-
         <p>
           Ainda não tem cadastro?{" "}
           <Link to="/cadastro">Cadastre-se</Link>
@@ -179,3 +179,4 @@ function Login() {
 }
 
 export default Login;
+

@@ -1,3 +1,4 @@
+
 import "./Cadastro.css";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -10,13 +11,11 @@ function Cadastro() {
 
   const [nome, setNome] = useState("");
   const [matricula, setMatricula] = useState("");
-  const [curso, setCurso] = useState("");
   const [email, setEmail] = useState("");
   const [telefone, setTelefone] = useState("");
 
   const [senha, setSenha] = useState("");
   const [confirmarSenha, setConfirmarSenha] = useState("");
-  const [aceitouTermos, setAceitouTermos] = useState(false);
 
   const [erro, setErro] = useState("");
   const [carregando, setCarregando] = useState(false);
@@ -35,11 +34,6 @@ function Cadastro() {
       return;
     }
 
-    if (!aceitouTermos) {
-      setErro("Você precisa aceitar o regulamento.");
-      return;
-    }
-
     try {
       setCarregando(true);
 
@@ -47,7 +41,6 @@ function Cadastro() {
         tipoUsuario,
         nome,
         matricula,
-        curso,
         email,
         telefone,
         senha,
@@ -57,6 +50,7 @@ function Cadastro() {
 
       console.log("Resposta do cadastro:", resposta);
 
+      navigate("/login");
 
     } catch (error) {
       setErro(
@@ -75,8 +69,7 @@ function Cadastro() {
         <h1>Cadastro de usuário</h1>
 
         <p className="cadastro-intro">
-          Cadastre-se para reservar livros, renovar empréstimos
-          e acompanhar seu histórico na Biblioteca Paulo Freire.
+          Cadastre-se para acessar o acervo da Biblioteca Paulo Freire.
         </p>
 
         <form className="cadastro-form" onSubmit={handleSubmit}>
@@ -114,21 +107,6 @@ function Cadastro() {
                 Servidor
                 <small>Professor ou técnico</small>
               </label>
-
-              <label>
-                <input
-                  type="radio"
-                  name="tipoUsuario"
-                  value="visitante"
-                  checked={tipoUsuario === "visitante"}
-                  onChange={(event) =>
-                    setTipoUsuario(event.target.value)
-                  }
-                />
-
-                Visitante
-                <small>Comunidade externa</small>
-              </label>
             </div>
           </section>
 
@@ -149,43 +127,20 @@ function Cadastro() {
               />
             </div>
 
-            {tipoUsuario !== "visitante" && (
-              <>
-                <div className="cadastro-campo">
-                  <label htmlFor="matricula">Matrícula *</label>
+            <div className="cadastro-campo">
+              <label htmlFor="matricula">Matrícula *</label>
 
-                  <input
-                    id="matricula"
-                    type="text"
-                    placeholder="Ex.: 20231094040012"
-                    value={matricula}
-                    onChange={(event) =>
-                      setMatricula(event.target.value)
-                    }
-                    required
-                  />
-                </div>
-
-                <div className="cadastro-campo">
-                  <label htmlFor="curso">Curso *</label>
-
-                  <select
-                    id="curso"
-                    value={curso}
-                    onChange={(event) => setCurso(event.target.value)}
-                    required
-                  >
-                    <option value="">Selecione</option>
-                    <option value="informatica">
-                      Técnico em Informática
-                    </option>
-                    <option value="outro">
-                      Outro
-                    </option>
-                  </select>
-                </div>
-              </>
-            )}
+              <input
+                id="matricula"
+                type="text"
+                placeholder="Digite sua matrícula"
+                value={matricula}
+                onChange={(event) =>
+                  setMatricula(event.target.value)
+                }
+                required
+              />
+            </div>
 
             <div className="cadastro-campo">
               <label htmlFor="email">E-mail *</label>
@@ -221,7 +176,7 @@ function Cadastro() {
             <h3>Acesso ao sistema</h3>
 
             <p>
-              Você usará o e-mail ou a matrícula para entrar.
+              Utilize sua matrícula para acessar o sistema.
             </p>
 
             <div className="cadastro-campo">
@@ -257,27 +212,18 @@ function Cadastro() {
                 required
               />
             </div>
-
-            <div className="cadastro-termos">
-              <input
-                id="termos"
-                type="checkbox"
-                checked={aceitouTermos}
-                onChange={(event) =>
-                  setAceitouTermos(event.target.checked)
-                }
-              />
-
-              <label htmlFor="termos">
-                Li e concordo com o <span>regulamento de empréstimos</span> das bibliotecas do IFRN.
-              </label>
-            </div>
           </section>
 
-          {erro && <p className="cadastro-erro" role="alert">{erro}</p>}
+          {erro && (
+            <p className="cadastro-erro" role="alert">
+              {erro}
+            </p>
+          )}
 
           <div className="cadastro-rodape">
-            <Link to="/login">Já possui cadastro? <span>Entrar</span></Link>
+            <Link to="/login">
+              Já possui cadastro? <span>Entrar</span>
+            </Link>
 
             <button type="submit" disabled={carregando}>
               {carregando ? "Salvando..." : "Salvar cadastro"}
