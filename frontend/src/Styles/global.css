@@ -1,4 +1,3 @@
-
 @import "./variables.css";
 @import "./reset.css";
 
@@ -8,6 +7,8 @@ body {
   color: var(--color-text);
   font-size: 16px;
   line-height: 1.5;
+  width: 100%;
+  min-height: 100vh;
 }
 
 a {
@@ -19,6 +20,14 @@ button {
   border: none;
 }
 
+html,
+body,
 #root {
+  width: 100%;
   min-height: 100vh;
+  margin: 0;
+}
+
+#root {
+  display: block;
 }

@@ -318,3 +318,50 @@
     display: none;
   }
 }
+
+
+/* Correção do tamanho da tela de login */
+.login {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+  margin: 0;
+  padding: 0;
+  border: none;
+  max-width: none;
+
+  overflow-y: auto;
+  background: #fff;
+}
+
+/* Espaçamento interno das duas colunas */
+.login-lado {
+  min-width: 0;
+  padding: 40px;
+}
+
+.login-painel {
+  min-width: 0;
+  width: min(calc(100% - 48px), 380px);
+}
+
+/* Telas menores */
+@media (max-width: 800px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+
+  .login-lado {
+    padding: 24px;
+  }
+}

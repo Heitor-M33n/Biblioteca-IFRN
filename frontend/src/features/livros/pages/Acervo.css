@@ -248,3 +248,84 @@
   margin: 10px auto 0;
   text-align: center;
 }
+
+.acervo-page {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Área superior de pesquisa */
+.acervo-intro {
+  width: 100%;
+  max-width: none;
+  padding: 40px clamp(20px, 4vw, 64px);
+  box-sizing: border-box;
+}
+
+/* Conteúdo principal */
+.acervo-conteudo {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 32px;
+
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 32px clamp(20px, 4vw, 64px);
+
+  box-sizing: border-box;
+}
+
+/* Filtros laterais */
+.acervo-filtros {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Resultados */
+.acervo-resultados {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Grade de livros */
+.livros-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+/* Novidades */
+.acervo-novidades-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+/* Evitar que os itens ultrapassem os espaços */
+.livro-item {
+  min-width: 0;
+}
+
+/* Responsividade */
+@media (max-width: 800px) {
+  .acervo-conteudo {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px 16px;
+  }
+
+  .acervo-intro {
+    padding: 28px 16px;
+  }
+
+  .livros-grade {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
