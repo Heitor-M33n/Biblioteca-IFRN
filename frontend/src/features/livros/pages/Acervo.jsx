@@ -12,7 +12,6 @@ import LivroCard from "../components/LivroCard";
 function Acervo() {
   const [pesquisa, setPesquisa] = useState("");
   const [pesquisaAplicada, setPesquisaAplicada] = useState("");
-  const [campo, setCampo] = useState("titulo");
 
   const [generoSelecionado, setGeneroSelecionado] = useState([]);
   const [disponibilidade, setDisponibilidade] = useState("Todas");
@@ -20,13 +19,27 @@ function Acervo() {
   const [ordenacao, setOrdenacao] = useState("relevancia");
   const [visualizacao, setVisualizacao] = useState("grade");
 
+  // Normalizar texto para ignorar acentos e maiúsculas
+  function normalizarTexto(texto) {
+    return (texto || "")
+      .toString()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+  }
+
   // Filtragem dos livros
   const livrosFiltrados = livros.filter((livro) => {
-    const termo = pesquisaAplicada.toLowerCase();
+    const termo = normalizarTexto(pesquisaAplicada);
 
-    const correspondePesquisa = livro[campo]
-      .toLowerCase()
-      .includes(termo);
+    const titulo = normalizarTexto(livro.titulo);
+    const autor = normalizarTexto(livro.autor);
+
+    const correspondePesquisa =
+      termo === "" ||
+      titulo.includes(termo) ||
+      autor.includes(termo);
 
     const correspondeGenero =
       generoSelecionado.length === 0 ||
@@ -70,9 +83,8 @@ function Acervo() {
     setPesquisaAplicada(pesquisa);
   }
 
-  // Pesquisa automática pelas sugestões
+  // Pesquisa pelas sugestões
   function pesquisarSugestao(sugestao) {
-    setCampo(sugestao.campo);
     setPesquisa(sugestao.texto);
     setPesquisaAplicada(sugestao.texto);
   }
@@ -81,7 +93,6 @@ function Acervo() {
   function limparFiltros() {
     setPesquisa("");
     setPesquisaAplicada("");
-    setCampo("titulo");
     setGeneroSelecionado([]);
     setDisponibilidade("Todas");
     setOrdenacao("relevancia");
@@ -103,8 +114,6 @@ function Acervo() {
         <BarraPesquisa
           pesquisa={pesquisa}
           setPesquisa={setPesquisa}
-          campo={campo}
-          setCampo={setCampo}
           onBuscar={pesquisar}
         />
 
@@ -112,10 +121,10 @@ function Acervo() {
           <span>Sugestões:</span>
 
           {[
-            { texto: "Paulo Freire", campo: "autor" },
-            { texto: "Machado de Assis", campo: "autor" },
-            { texto: "Algoritmos", campo: "titulo" },
-            { texto: "Cálculo", campo: "titulo" },
+            { texto: "Paulo Freire" },
+            { texto: "Machado de Assis" },
+            { texto: "Algoritmos" },
+            { texto: "Cálculo" },
           ].map((sugestao) => (
             <button
               key={sugestao.texto}
