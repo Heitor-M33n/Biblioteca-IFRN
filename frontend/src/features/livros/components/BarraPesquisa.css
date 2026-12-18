@@ -1,0 +1,65 @@
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 920px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.barra select,
+.barra input,
+.barra button {
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.barra select {
+  padding: 0 10px;
+  background: #f1f4f8;
+  color: var(--color-text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.barra input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 10px;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.barra select:focus,
+.barra input:focus {
+  outline: none;
+}
+
+.barra button {
+  padding: 0 26px;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.barra button:hover {
+  filter: brightness(0.92);
+}
+
+@media (max-width: 600px) {
+  .barra {
+    flex-wrap: wrap;
+  }
+
+  .barra select,
+  .barra input,
+  .barra button {
+    flex: 1 1 100%;
+  }
+}

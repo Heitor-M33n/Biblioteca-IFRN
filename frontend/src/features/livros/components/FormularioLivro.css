@@ -1,0 +1,90 @@
+
+/* Formulário */
+.formulario-livro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 30px;
+  padding: 25px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-lg);
+}
+
+/* Título */
+.formulario-livro h2 {
+  margin-bottom: 5px;
+  color: var(--texto);
+  font-size: 21px;
+}
+
+/* Descrição */
+.formulario-livro p {
+  margin-bottom: 15px;
+  color: var(--texto-secundario);
+  line-height: 1.5;
+}
+
+/* Labels */
+.formulario-livro label {
+  margin-top: 8px;
+  color: var(--texto);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Inputs e textarea */
+.formulario-livro input,
+.formulario-livro textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-md);
+  background: var(--branco);
+  color: var(--texto);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+/* Foco */
+.formulario-livro input:focus,
+.formulario-livro textarea:focus {
+  border-color: var(--primaria);
+}
+
+/* Textarea */
+.formulario-livro textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* Botão */
+.formulario-livro button {
+  margin-top: 15px;
+  padding: 13px;
+  border: none;
+  border-radius: var(--raio-md);
+  background: var(--primaria);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.formulario-livro button:hover {
+  opacity: 0.85;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  .formulario-livro {
+    padding: 18px;
+  }
+
+  .formulario-livro h2 {
+    font-size: 19px;
+  }
+}
