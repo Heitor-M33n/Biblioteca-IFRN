@@ -3,8 +3,9 @@ from psycopg import Connection, IntegrityError
 from pydantic import BaseModel
 
 from app.core.database import get_db
+from app.core.deps import exigir_admin
 
-router = APIRouter(tags=["usuario"])
+router = APIRouter(tags=["usuario"], dependencies=[Depends(exigir_admin)])
 
 
 class Payload(BaseModel):
@@ -20,14 +21,14 @@ class Payload(BaseModel):
 @router.get("/")
 def listar(db: Connection = Depends(get_db)):
     with db.cursor() as cursor:
-        cursor.execute("SELECT id, nome, email, cpf, telefone, tipo, matricula, senha_hash, criado_em FROM usuario ORDER BY id")
+        cursor.execute("SELECT id, nome, email, cpf, telefone, tipo, matricula, criado_em FROM usuario ORDER BY id")
         return cursor.fetchall()
 
 
 @router.get("/{item_id}")
 def obter(item_id: int, db: Connection = Depends(get_db)):
     with db.cursor() as cursor:
-        cursor.execute("SELECT id, nome, email, cpf, telefone, tipo, matricula, senha_hash, criado_em FROM usuario WHERE id = %s", (item_id,))
+        cursor.execute("SELECT id, nome, email, cpf, telefone, tipo, matricula, criado_em FROM usuario WHERE id = %s", (item_id,))
         row = cursor.fetchone()
     if row is None:
         raise HTTPException(status_code=404, detail="Registro não encontrado")
@@ -41,7 +42,7 @@ def criar(payload: Payload, db: Connection = Depends(get_db)):
         with db.cursor() as cursor:
             cursor.execute(
                 "INSERT INTO usuario (nome, email, cpf, telefone, tipo, matricula, senha_hash) VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING *",
-                (payload.get("nome"), payload.get("email"), payload.get("cpf"), payload.get("telefone"), payload.get("tipo"), payload.get("matricula"), payload.get("senha_hash"),),
+                (data.get("nome"), data.get("email"), data.get("cpf"), data.get("telefone"), data.get("tipo"), data.get("matricula"), data.get("senha_hash"),),
             )
             row = cursor.fetchone()
         db.commit()
@@ -88,4 +89,3 @@ def excluir(item_id: int, db: Connection = Depends(get_db)):
         db.rollback()
         raise HTTPException(status_code=409, detail="Registro referenciado por outros dados") from exc
     return Response(status_code=204)
-

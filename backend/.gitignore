@@ -1,0 +1,20 @@
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Node / front
+node_modules/
+dist/
+
+# Editor e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

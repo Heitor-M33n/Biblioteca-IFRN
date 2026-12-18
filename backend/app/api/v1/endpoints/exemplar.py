@@ -3,6 +3,7 @@ from psycopg import Connection, IntegrityError
 from pydantic import BaseModel
 
 from app.core.database import get_db
+from app.core.deps import exigir_admin
 
 router = APIRouter(tags=["exemplar"])
 
@@ -32,14 +33,14 @@ def obter(item_id: int, db: Connection = Depends(get_db)):
     return row
 
 
-@router.post("/", status_code=201)
+@router.post("/", dependencies=[Depends(exigir_admin)], status_code=201)
 def criar(payload: Payload, db: Connection = Depends(get_db)):
     data = payload.model_dump()
     try:
         with db.cursor() as cursor:
             cursor.execute(
                 "INSERT INTO exemplar (livro_id, biblioteca_id, tombo, situacao, observacao) VALUES (%s, %s, %s, %s, %s) RETURNING *",
-                (payload.get("livro_id"), payload.get("biblioteca_id"), payload.get("tombo"), payload.get("situacao"), payload.get("observacao"),),
+                (data.get("livro_id"), data.get("biblioteca_id"), data.get("tombo"), data.get("situacao"), data.get("observacao"),),
             )
             row = cursor.fetchone()
         db.commit()
@@ -49,7 +50,7 @@ def criar(payload: Payload, db: Connection = Depends(get_db)):
         raise HTTPException(status_code=409, detail="Conflito de unicidade, enum inválido ou referência inexistente") from exc
 
 
-@router.patch("/{item_id}")
+@router.patch("/{item_id}", dependencies=[Depends(exigir_admin)])
 def atualizar(item_id: int, payload: dict, db: Connection = Depends(get_db)):
     allowed = {"livro_id", "biblioteca_id", "tombo", "situacao", "observacao"}
     changes = {key: value for key, value in payload.items() if key in allowed}
@@ -73,7 +74,7 @@ def atualizar(item_id: int, payload: dict, db: Connection = Depends(get_db)):
         raise HTTPException(status_code=409, detail="Conflito de unicidade, enum inválido ou referência inexistente") from exc
 
 
-@router.delete("/{item_id}", status_code=204)
+@router.delete("/{item_id}", dependencies=[Depends(exigir_admin)], status_code=204)
 def excluir(item_id: int, db: Connection = Depends(get_db)):
     try:
         with db.cursor() as cursor:
@@ -86,4 +87,3 @@ def excluir(item_id: int, db: Connection = Depends(get_db)):
         db.rollback()
         raise HTTPException(status_code=409, detail="Registro referenciado por outros dados") from exc
     return Response(status_code=204)
-

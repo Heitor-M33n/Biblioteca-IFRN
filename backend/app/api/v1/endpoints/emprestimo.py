@@ -3,8 +3,9 @@ from psycopg import Connection, IntegrityError
 from pydantic import BaseModel
 
 from app.core.database import get_db
+from app.core.deps import exigir_admin
 
-router = APIRouter(tags=["emprestimo"])
+router = APIRouter(tags=["emprestimo"], dependencies=[Depends(exigir_admin)])
 
 
 class Payload(BaseModel):
@@ -40,7 +41,7 @@ def criar(payload: Payload, db: Connection = Depends(get_db)):
         with db.cursor() as cursor:
             cursor.execute(
                 "INSERT INTO emprestimo (usuario_id, exemplar_id, data_emprestimo, data_prevista, data_devolucao, status) VALUES (%s, %s, %s, %s, %s, %s) RETURNING *",
-                (payload.get("usuario_id"), payload.get("exemplar_id"), payload.get("data_emprestimo"), payload.get("data_prevista"), payload.get("data_devolucao"), payload.get("status"),),
+                (data.get("usuario_id"), data.get("exemplar_id"), data.get("data_emprestimo"), data.get("data_prevista"), data.get("data_devolucao"), data.get("status"),),
             )
             row = cursor.fetchone()
         db.commit()
@@ -87,4 +88,3 @@ def excluir(item_id: int, db: Connection = Depends(get_db)):
         db.rollback()
         raise HTTPException(status_code=409, detail="Registro referenciado por outros dados") from exc
     return Response(status_code=204)
-
